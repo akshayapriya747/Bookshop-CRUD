@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShop - CRUD Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 BookShop Manager</h1>
+      <p>Minor Project: JS CRUD Application</p>
+    </header>
+
+    <main class="grid">
+      <!-- Form Section (Create & Update) -->
+      <section class="card">
+        <h2 id="form-title">Add New Book</h2>
+        <form id="book-form">
+          <input type="hidden" id="book-id">
+          
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" required placeholder="e.g. The Great Gatsby">
+          </div>
+
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" required placeholder="e.g. F. Scott Fitzgerald">
+          </div>
+
+          <div class="form-group">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" step="0.01" required placeholder="19.99">
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select Category</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Non-Fiction">Non-Fiction</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Biography">Biography</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" id="save-btn" class="btn primary">Add Book</button>
+            <button type="button" id="cancel-btn" class="btn secondary" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Display Section (Read & Delete) -->
+      <section class="card">
+        <h2>Book Inventory</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="books-table-body">
+              <tr><td colspan="5" class="text-center">Loading books...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
