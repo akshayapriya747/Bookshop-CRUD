@@ -1,15 +1,24 @@
 const express = require('express');
 const cors = require('cors');
-const sqlite3 = require('sqlite3').verbose();
+
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
 // Initialize SQLite Database File
-const db = new sqlite3.Database('./bookshop.db', () => {
-  console.log('Connected to SQLite Database');
-});
+const Database = require('better-sqlite3');
+const db = new Database('books.db');
+
+// Create table if it doesn't exist
+db.exec(`
+  CREATE TABLE IF NOT EXISTS books (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    price REAL NOT NULL
+  )
+`);
 
 // Create 'books' Table
 db.run(`CREATE TABLE IF NOT EXISTS books (
